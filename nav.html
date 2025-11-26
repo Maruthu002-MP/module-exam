@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Responsive Navbar </title>
+    <style>
+        :root {
+            --bg: #0f1724;
+            --nav: #0b1220;
+            --accent: #06b6d4;
+            --text: #e6eef6;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        header {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.05));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+
+        .nav {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 18px
+        }
+
+        .brand .logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 20px;
+            align-items: center
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 8px 10px;
+            border-radius: 6px;
+            display: inline-block
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.03)
+        }
+
+
+        #nav-toggle {
+            display: none
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            width: 42px;
+            height: 42px;
+            align-items: center;
+            justify-content: center
+        }
+
+        .hamburger .bar {
+            display: block;
+            width: 22px;
+            height: 2px;
+            border-radius: 2px;
+            position: relative;
+            background: var(--text)
+        }
+
+        .hamburger .bar::before,
+        .hamburger .bar::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            width: 22px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--text);
+        }
+
+        .hamburger .bar::before {
+            top: -7px
+        }
+
+        .hamburger .bar::after {
+            top: 7px
+        }
+
+
+        @media (max-width:600px) {
+            .hamburger {
+                display: flex
+            }
+
+            nav ul {
+                display: none
+            }
+
+
+            nav ul.mobile {
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+                padding: 8px 12px;
+                background: var(--nav);
+                position: absolute;
+                left: 0;
+                right: 0;
+                top: 64px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            }
+
+
+            #nav-toggle:checked+label+nav ul.mobile {
+                display: flex
+            }
+
+            nav a {
+                padding: 12px 14px
+            }
+
+
+            #nav-toggle:checked+label .bar {
+                background: transparent
+            }
+
+            #nav-toggle:checked+label .bar::before {
+                transform: rotate(45deg) translate(4px, 4px)
+            }
+
+            #nav-toggle:checked+label .bar::after {
+                transform: rotate(-45deg) translate(4px, -4px)
+            }
+
+
+            header {
+                position: relative
+            }
+        }
+
+
+        .cta {
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 6px 10px;
+            border-radius: 6px
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container nav">
+            <div class="brand">
+                <span class="logo" aria-hidden="true"></span>
+                <span>MySite</span>
+            </div>
+            <input id="nav-toggle" type="checkbox" aria-label="Toggle navigation" />
+            <label class="hamburger" for="nav-toggle" aria-hidden="true">
+                <span class="bar" aria-hidden="true"></span>
+            </label>
+
+            <nav>
+                <ul class="mobile" role="menubar" aria-label="Main menu">
+                    <li role="none"><a role="menuitem" href="#home">Home</a></li>
+                    <li role="none"><a role="menuitem" href="#about">About</a></li>
+                    <li role="none"><a role="menuitem" href="#services">Services</a></li>
+                    <li role="none"><a role="menuitem" href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+</body>
+</html>

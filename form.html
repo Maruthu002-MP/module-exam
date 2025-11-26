@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Form Validation</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 250px;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        button {
+            padding: 10px 18px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Form Validation</h2>
+
+    <form id="myForm">
+        <div class="form-group">
+            <label>Name:</label>
+            <input type="text" id="name">
+            <div class="error" id="nameError"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="email" id="email">
+            <div class="error" id="emailError"></div>
+        </div>
+
+        <div class="form-group">
+            <label>Password:</label>
+            <input type="password" id="password">
+            <div class="error" id="passwordError"></div>
+        </div>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const passwordInput = document.getElementById("password");
+
+        const nameErr = document.getElementById("nameError");
+        const emailErr = document.getElementById("emailError");
+        const passErr = document.getElementById("passwordError");
+
+
+        function validateForm(e) {
+            let valid = true;
+
+
+            if (nameInput.value.trim() === "") {
+                nameErr.textContent = "Name cannot be empty.";
+                valid = false;
+            } else {
+                nameErr.textContent = "";
+            }
+
+
+            if (emailInput.value.trim() === "") {
+                emailErr.textContent = "Email cannot be empty.";
+                valid = false;
+            } else {
+                emailErr.textContent = "";
+            }
+
+
+            if (passwordInput.value.length < 6) {
+                passErr.textContent = "Password must be at least 6 characters.";
+                valid = false;
+            } else {
+                passErr.textContent = "";
+            }
+
+            if (!valid) e.preventDefault();
+        }
+
+
+        document.getElementById("myForm").addEventListener("submit", validateForm);
+
+
+        nameInput.addEventListener("input", validateForm);
+        emailInput.addEventListener("input", validateForm);
+        passwordInput.addEventListener("input", validateForm);
+    </script>
+
+</body>
+
+</html>
